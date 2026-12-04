@@ -1306,7 +1306,9 @@ function status(r) {
   return (r.project.tests.ok ? '✅' : '❌') + w;
 }
 
-const cell = (v) => String(v ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+// Las columnas automáticas ya traen escapes Markdown intencionados (p. ej. `\*`), así que no se escapan las barras
+// invertidas: el `|` se codifica como entidad HTML para que ninguna `\` previa pueda anular el escape y partir la celda.
+const cell = (v) => String(v ?? '').replace(/\|/g, '&#124;').replace(/\n/g, ' ');
 const splitRow = (line) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim());
 
 // Una fila por modelo de la prueba (los excluidos solo si tienen resultado): collect, juez y nota.
